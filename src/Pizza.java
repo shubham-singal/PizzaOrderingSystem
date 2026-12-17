@@ -1,3 +1,4 @@
+import java.math.BigDecimal;
 import java.util.List;
 
 public class Pizza {
@@ -17,8 +18,8 @@ public class Pizza {
         this.pricingStrategy = pricingStrategy;
     }
 
-    public List<Ingredient> getIngredients() {
-        return ingredients;
+    public void addIngredient(Ingredient ingredient) {
+        ingredients.add(ingredient);
     }
 
 
@@ -26,7 +27,7 @@ public class Pizza {
         this.pricingStrategy = pricingStrategy;
     }
 
-    public double getPrice() {
+    public BigDecimal getPrice() {
         return pricingStrategy.getPrice(ingredients, size);
     }
 }

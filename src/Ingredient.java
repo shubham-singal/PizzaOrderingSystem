@@ -1,7 +1,9 @@
-public abstract class Ingredient {
-    private double price;
+import java.math.BigDecimal;
 
-    public double getPrice() {
+public abstract class Ingredient {
+    private BigDecimal price;
+
+    public BigDecimal getPrice() {
         return price;
     }
 }

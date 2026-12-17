@@ -16,7 +16,7 @@ public class PizzaOrderingSystem {
     }
 
     public Pizza addTopping(Pizza pizza, Ingredient ingredient) {
-        pizza.getIngredients().add(ingredient);
+        pizza.addIngredient(ingredient);
         return pizza;
     }
 

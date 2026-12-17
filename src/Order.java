@@ -1,3 +1,4 @@
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -5,13 +6,13 @@ import java.util.UUID;
 public class Order {
     private final String orderId;
     private final List<Pizza> pizzas;
-    private final double price;
+    private final BigDecimal price;
     private final DeliveryMode deliveryMode;
 
 
     public Order(List<Pizza> pizzas, DeliveryMode deliveryMode) {
         orderId = String.valueOf(UUID.randomUUID());
-        this.pizzas = pizzas;
+        this.pizzas = new ArrayList<>(pizzas);
         this.deliveryMode = deliveryMode;
         price = calculatePrice();
 
@@ -29,15 +30,17 @@ public class Order {
         return deliveryMode;
     }
 
-    public double getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
-    private double calculatePrice() {
-        double totalPrice = 0;
-        for(Pizza pizza : pizzas) {
-            totalPrice += pizza.getPrice();
+    private BigDecimal calculatePrice() {
+        BigDecimal totalPrice = BigDecimal.ZERO;
+
+        for (Pizza pizza : pizzas) {
+            totalPrice = totalPrice.add(pizza.getPrice());
         }
+
         return totalPrice;
     }
 }

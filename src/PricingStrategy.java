@@ -1,5 +1,6 @@
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface PricingStrategy {
-    double getPrice(List<Ingredient> ingredients, Size size);
+    BigDecimal getPrice(List<Ingredient> ingredients, Size size);
 }
